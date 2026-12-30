@@ -6,6 +6,7 @@ COPY package.json ./
 RUN npm install --omit=dev
 COPY *.mjs ./
 COPY seed/ seed/
+RUN chmod -R a+rX /app
 USER node
 EXPOSE 9443
 CMD ["node","--no-warnings","index.mjs"]
