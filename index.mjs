@@ -24,6 +24,10 @@ for (const p of JSON.parse(
 ))
   if (!get(db, p.id)) put(db, { id: p.id, stock: p.stock });
 
+if(process.env.ENABLE_INVENTORY_GRPC==="1"){
+  const {startInventoryRpc}=await import("./inventory-rpc.mjs");
+  await startInventoryRpc(checkStock);
+}
 serve("inventory", async (req, url, b) => {
   let p = url.pathname;
   if (req.user?.role === "PARTNER") {

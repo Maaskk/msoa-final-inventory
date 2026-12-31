@@ -1,15 +1,19 @@
 {
-  "name": "lab9-inventory",
+  "name": "msoa-final-inventory",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "start": "node index.mjs"
+    "start": "node index.mjs",
+    "test": "node --test tests/contract.test.mjs",
+    "migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "pg": "8.13.1",
-    "kafkajs": "2.2.4"
+    "kafkajs": "2.2.4",
+    "@grpc/grpc-js": "1.13.4",
+    "@grpc/proto-loader": "0.7.15"
   }
 }

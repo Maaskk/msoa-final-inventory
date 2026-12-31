@@ -3,4 +3,5 @@
 !seed/**
 !storefront/**
 
-!package.json
+!contracts/
+!contracts/**
